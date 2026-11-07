@@ -1,90 +1,36 @@
-# 🚀 Telebot Builder – No-Code Telegram Bot Customization
+# BotForge
 
-### **Easily Customize Your Telegram Bot Without Writing Code!**
+Design Telegram bots on a visual canvas and run them without writing code.
 
-**Telebot Builder** is a feature-rich, no-code Telegram bot customization tool. It enables users to modify bot settings, manage commands, set up webhooks, handle permissions, and much more—all without writing a single line of code.
+You connect a bot you created with [@BotFather](https://t.me/BotFather), build its behaviour as a
+flow (triggers → messages → buttons → conditions), and publish. BotForge receives the bot's
+Telegram updates through a webhook and runs the published flow.
 
----
+> Status: being rebuilt from scratch on the `rebuild` branch. The old prototype lives on `master`.
 
-**NOTE**
+## Stack
 
-- Project is currently under development. Some features may not work
+- Next.js 16 (App Router, Cache Components), React 19, TypeScript (strict)
+- Tailwind CSS v4 + shadcn/ui (Base UI)
+- Postgres + Drizzle ORM
+- Better Auth (Google sign-in)
+- Vitest
 
-## 📌 **Features & Customizations**
+## Getting started
 
-### 🔹 **Bot Profile Management**
-
-- Set bot name, description, and profile picture
-- Configure bot privacy and security settings
-
-### 🔹 **Manage Commands**
-
-- Create, update, and delete bot commands dynamically
-- Customize inline and reply commands
-
-### 🔹 **Inline Queries & Keyboard Customization**
-
-- Enable inline queries for fast bot interactions
-- Create custom inline keyboards with buttons
-
-### 🔹 **Webhooks & API Integration**
-
-- Configure Telegram webhooks for real-time updates
-- Connect with external APIs for advanced functionality
-
-### 🔹 **User Permissions & Security**
-
-- Manage user access and permissions
-- Implement role-based access control (RBAC)
-
-### 🔹 **Payments & Transactions**
-
-- Integrate with Telegram’s built-in payment system
-- Support multiple payment providers
-
-### 🔹 **Auto-Responses & Logs**
-
-- Automate responses based on user queries
-- View analytics and logs for bot activity
-
-### 🔹 **Localization & Multi-Language Support**
-
-- Translate bot responses into multiple languages
-- Customize messages per region
-
----
-
-## 🛠 **Technology Stack**
-
-| Component           | Technology                    |
-| ------------------- | ----------------------------- |
-| **Frontend**        | Next.js (React), Tailwind CSS |
-| **Backend**         | Node.js (Express), Supabase   |
-| **API Integration** | Telegram Bot API              |
-| **Authentication**  | Supabase Auth                 |
-
----
-
-## 🎯 **How It Works?**
-
-1️⃣ **User provides Telegram bot token** via the UI.  
-2️⃣ **Telebot Builder fetches bot details** from Telegram API.  
-3️⃣ **Users configure settings** (profile, commands, keyboards, etc.).  
-4️⃣ **Changes are updated dynamically** via API calls & stored securely.
-
----
-
-## 📦 **Installation & Setup**
-
-### **🔧 Prerequisites**
-
-- Node.js (v16+ recommended)
-- Supabase account
-- Telegram bot token (via [@BotFather](https://t.me/BotFather))
-
-### **🚀 Clone the Repository**
-
-```sh
-git clone https://github.com/your-username/telebot-builder.git
-cd telebot-builder
+```bash
+npm install
+cp .env.example .env.local   # then fill in the values
+npm run dev
 ```
+
+## Scripts
+
+| Script              | What it does                     |
+| ------------------- | -------------------------------- |
+| `npm run dev`       | Start the dev server             |
+| `npm run build`     | Production build                 |
+| `npm run lint`      | ESLint                           |
+| `npm run typecheck` | Generate route types, then `tsc` |
+| `npm test`          | Unit tests (Vitest)              |
+| `npm run format`    | Prettier                         |
