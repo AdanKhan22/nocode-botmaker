@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
+  // Dev logs print Server Action arguments, and connectBotAction receives a bot token.
+  logging: { serverFunctions: false },
   partialPrefetching: true,
   turbopack: {
     rules: {

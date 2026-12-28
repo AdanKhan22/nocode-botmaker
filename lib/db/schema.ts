@@ -111,6 +111,8 @@ export const bots = pgTable(
     telegramBotId: bigint("telegram_bot_id", { mode: "number" }).notNull().unique(),
     username: text("username").notNull(),
     name: text("name").notNull(),
+    /** Small profile photo as a data URI. Telegram photo URLs contain the token. */
+    photo: text("photo"),
     tokenEncrypted: text("token_encrypted").notNull(),
     webhookSecret: text("webhook_secret").notNull(),
     status: botStatus("status").notNull().default("active"),

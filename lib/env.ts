@@ -15,6 +15,11 @@ const schema = z.object({
   GOOGLE_CLIENT_SECRET: optional,
   RESEND_API_KEY: optional,
   EMAIL_FROM: optional,
+  TOKEN_ENCRYPTION_KEY: optional,
+  TELEGRAM_API_URL: z.preprocess(
+    (value) => value || undefined,
+    z.url().default("https://api.telegram.org"),
+  ),
 });
 
 let cached: z.infer<typeof schema> | undefined;

@@ -20,7 +20,7 @@ Telegram updates through a webhook and runs the published flow.
 
 ```bash
 npm install
-cp .env.example .env.local   # then set BETTER_AUTH_SECRET
+cp .env.example .env.local   # then set BETTER_AUTH_SECRET and TOKEN_ENCRYPTION_KEY
 npm run db:local             # local Postgres, leave it running
 npm run db:migrate           # in a second terminal
 npm run dev
