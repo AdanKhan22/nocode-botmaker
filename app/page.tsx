@@ -1,4 +1,5 @@
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
 
 // Temporary landing page. Replaced with the real marketing page in phase 7.
 export default function Home() {
@@ -13,9 +14,9 @@ export default function Home() {
         for you.
       </p>
       <div>
-        <Button size="lg" disabled>
-          Coming soon
-        </Button>
+        <Link href="/signin" className={buttonVariants({ size: "lg" })}>
+          Sign in
+        </Link>
       </div>
     </main>
   );

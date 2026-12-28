@@ -13,24 +13,32 @@ Telegram updates through a webhook and runs the published flow.
 - Next.js 16 (App Router, Cache Components), React 19, TypeScript (strict)
 - Tailwind CSS v4 + shadcn/ui (Base UI)
 - Postgres + Drizzle ORM
-- Better Auth (Google sign-in)
+- Better Auth (Google and email sign-in links)
 - Vitest
 
 ## Getting started
 
 ```bash
 npm install
-cp .env.example .env.local   # then fill in the values
+cp .env.example .env.local   # then set BETTER_AUTH_SECRET
+npm run db:local             # local Postgres, leave it running
+npm run db:migrate           # in a second terminal
 npm run dev
 ```
 
+No accounts are needed for local development. `db:local` runs an embedded Postgres that stores its
+data in `.data/`, and without a Resend key the sign-in link is printed in the `npm run dev` output.
+
 ## Scripts
 
-| Script              | What it does                     |
-| ------------------- | -------------------------------- |
-| `npm run dev`       | Start the dev server             |
-| `npm run build`     | Production build                 |
-| `npm run lint`      | ESLint                           |
-| `npm run typecheck` | Generate route types, then `tsc` |
-| `npm test`          | Unit tests (Vitest)              |
-| `npm run format`    | Prettier                         |
+| Script                | What it does                           |
+| --------------------- | -------------------------------------- |
+| `npm run dev`         | Start the dev server                   |
+| `npm run build`       | Production build                       |
+| `npm run lint`        | ESLint                                 |
+| `npm run typecheck`   | Generate route types, then `tsc`       |
+| `npm test`            | Unit tests (Vitest)                    |
+| `npm run format`      | Prettier                               |
+| `npm run db:local`    | Local embedded Postgres on port 5433   |
+| `npm run db:generate` | Create a migration from schema changes |
+| `npm run db:migrate`  | Apply migrations                       |
