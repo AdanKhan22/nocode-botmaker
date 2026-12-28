@@ -1,123 +1,106 @@
-# BotForge
+<div align="center">
 
-[![CI](https://github.com/AdanKhan22/nocode-botmaker/actions/workflows/ci.yml/badge.svg?branch=rebuild)](https://github.com/AdanKhan22/nocode-botmaker/actions/workflows/ci.yml)
+<img src="docs/banner.svg" alt="BotForge: build Telegram bots without writing code. Illustration of a bot flow, from a /start command to a message with buttons that lead to replies.">
 
-A no-code platform for building and hosting Telegram bots. Connect a bot, design how it
-behaves on a visual canvas, and let BotForge run it.
+<br>
 
-![The BotForge dashboard, listing three connected Telegram bots](docs/dashboard.jpg)
+[![CI](https://github.com/AdanKhan22/nocode-botmaker/actions/workflows/ci.yml/badge.svg)](https://github.com/AdanKhan22/nocode-botmaker/actions/workflows/ci.yml)
+![Status: in development](https://img.shields.io/badge/status-in_development-f59e0b)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-000?logo=nextdotjs)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
+![Postgres](https://img.shields.io/badge/Postgres-4169e1?logo=postgresql&logoColor=white)
 
-> [!NOTE]
-> BotForge is in active development. You can sign in and connect bots today, but bots don't reply to
-> messages yet: the flow engine and visual editor come next. See the [roadmap](#roadmap).
+**Connect your Telegram bot, draw how it should reply, and BotForge runs it for you.**
 
-## Features
+[Quick start](#quick-start) · [Roadmap](#roadmap) · [Report a bug](https://github.com/AdanKhan22/nocode-botmaker/issues/new)
 
-- **Connect a bot in seconds.** Paste a token from [@BotFather](https://t.me/BotFather). BotForge
-  checks it with Telegram and imports the bot's name and photo.
-- **Safe takeovers.** If a bot already sends its messages to another service, BotForge tells you
-  which one and asks before switching it over.
-- **Encrypted tokens.** Bot tokens are encrypted with AES-256-GCM before they're stored.
-- **Verified webhooks.** Each bot has its own secret, and requests without it are rejected.
-- **Passwordless sign-in.** Use Google or a link sent by email.
-- **Light and dark themes**, on desktop and mobile.
+</div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/dashboard-dark.jpg">
+  <img src="docs/dashboard-light.jpg" alt="The BotForge dashboard with four Telegram bots, three connected and one paused">
+</picture>
 
 ## Roadmap
 
-- [x] Accounts, database and dashboard
-- [x] Connect and disconnect Telegram bots
-- [ ] Flow engine that answers messages, with local development support
-- [ ] Visual flow editor: triggers, messages, buttons and conditions
-- [ ] Bot settings and message logs
-- [ ] Landing page and production deployment
+BotForge is being built in the open. You can connect bots today; they start replying once the flow
+engine lands.
 
-## Tech stack
+- [x] **Accounts:** sign in with Google or an email link, no password
+- [x] **Bots:** paste a token from [@BotFather](https://t.me/BotFather) and your bot is connected
+- [ ] **Flow engine:** bots answer messages _(next)_
+- [ ] **Visual editor:** drag, drop and connect messages, buttons and conditions
+- [ ] **Logs and settings:** see every conversation and edit the bot's profile
+- [ ] **Public launch**
 
-| Area      | Tools                                                                |
-| --------- | -------------------------------------------------------------------- |
-| Framework | [Next.js 16](https://nextjs.org) (App Router), React 19, TypeScript  |
-| Interface | Tailwind CSS v4, [shadcn/ui](https://ui.shadcn.com) on Base UI       |
-| Data      | Postgres, [Drizzle ORM](https://orm.drizzle.team)                    |
-| Sign-in   | [Better Auth](https://better-auth.com)                               |
-| Testing   | Vitest, with in-memory Postgres (PGlite) and a fake Telegram Bot API |
+## Quick start
 
-## Getting started
+You only need [Node.js 24+](https://nodejs.org). The database is built in.
 
-You need [Node.js](https://nodejs.org) 24 or later. You don't need Docker, a hosted database or any
-third-party accounts.
-
-1. Clone the repository and install its dependencies:
-
-   ```bash
-   git clone -b rebuild https://github.com/AdanKhan22/nocode-botmaker.git
-   cd nocode-botmaker
-   npm install
-   ```
-
-2. Create your settings file:
-
-   ```bash
-   cp .env.example .env.local
-   ```
-
-   Set `BETTER_AUTH_SECRET` and `TOKEN_ENCRYPTION_KEY` in it, using a different value for each.
-   `openssl rand -base64 32` generates one.
-
-3. Start the local database and leave it running. Its data is stored in `.data/`:
-
-   ```bash
-   npm run db:local
-   ```
-
-4. In a second terminal, create the tables and start the app:
-
-   ```bash
-   npm run db:migrate
-   npm run dev
-   ```
-
-5. Open [localhost:3000](http://localhost:3000) and sign in with any email address. The sign-in link
-   is printed in the terminal running `npm run dev`.
-
-## Configuration
-
-| Variable                                   | Required        | Purpose                                                     |
-| ------------------------------------------ | --------------- | ----------------------------------------------------------- |
-| `APP_URL`                                  | In production   | Public address of the app. Telegram webhooks need `https`.  |
-| `DATABASE_URL`                             | Yes             | Postgres connection string                                  |
-| `BETTER_AUTH_SECRET`                       | Yes             | Signs sessions                                              |
-| `TOKEN_ENCRYPTION_KEY`                     | To connect bots | Encrypts bot tokens. Changing it makes saved bots unusable. |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | No              | Google sign-in                                              |
-| `RESEND_API_KEY`, `EMAIL_FROM`             | No              | Email sign-in. In development, links are printed instead.   |
-
-In production, set up Google or email sign-in, or both. Without either, nobody can sign in.
-
-## Project structure
-
-```text
-app/                 Pages, plus the auth and Telegram webhook routes
-components/          Interface components (ui/ holds the shadcn/ui primitives)
-lib/auth/            Sign-in and sessions
-lib/bots/            Connecting, listing and disconnecting bots
-lib/db/              Database schema and client
-lib/telegram/        Telegram Bot API client and webhook verification
-drizzle/             Database migrations
-tests/               Fake Telegram server used by the tests
+```bash
+git clone https://github.com/AdanKhan22/nocode-botmaker.git
+cd nocode-botmaker
+npm install
+cp .env.example .env.local
 ```
 
-## Scripts
+Fill in `BETTER_AUTH_SECRET` and `TOKEN_ENCRYPTION_KEY` in `.env.local`. Run
+`openssl rand -base64 32` once for each. Then start the database:
 
-| Script                | What it does                              |
-| --------------------- | ----------------------------------------- |
-| `npm run dev`         | Start the development server              |
-| `npm run build`       | Create a production build                 |
-| `npm test`            | Run the tests                             |
-| `npm run lint`        | Check the code with ESLint                |
-| `npm run typecheck`   | Generate route types and check TypeScript |
-| `npm run format`      | Format the code with Prettier             |
-| `npm run db:local`    | Run a local Postgres on port 5433         |
-| `npm run db:generate` | Create a migration from schema changes    |
-| `npm run db:migrate`  | Apply migrations                          |
+```bash
+npm run db:local
+```
 
-Every push to `master` or `rebuild`, and every pull request, runs the format, lint, type, test and
-build checks.
+And, in a second terminal, the app:
+
+```bash
+npm run db:migrate
+npm run dev
+```
+
+Open [localhost:3000](http://localhost:3000) and enter any email address. Your sign-in link appears
+in the second terminal.
+
+## Security
+
+A bot token gives full control of a bot, so BotForge treats it like a password:
+
+- Tokens are encrypted with AES-256-GCM before they reach the database.
+- Every bot gets its own webhook secret, and requests without it are rejected.
+- If a bot is already used by another service, BotForge warns you before taking it over.
+
+## Built with
+
+[Next.js](https://nextjs.org) · [React](https://react.dev) · [Tailwind CSS](https://tailwindcss.com) ·
+[shadcn/ui](https://ui.shadcn.com) · [Drizzle](https://orm.drizzle.team) ·
+[Better Auth](https://better-auth.com) · [Vitest](https://vitest.dev)
+
+<details>
+<summary><b>Developer reference</b></summary>
+
+### Commands
+
+| Command               | What it does                                   |
+| --------------------- | ---------------------------------------------- |
+| `npm test`            | Run the tests. No database or Telegram needed. |
+| `npm run lint`        | Check the code with ESLint                     |
+| `npm run typecheck`   | Check the types                                |
+| `npm run format`      | Format the code                                |
+| `npm run db:generate` | Create a migration after changing the schema   |
+
+### Where things are
+
+| Folder          | Contents                                   |
+| --------------- | ------------------------------------------ |
+| `app/`          | Pages, sign-in and Telegram webhook routes |
+| `components/`   | Interface components                       |
+| `lib/bots/`     | Connecting, listing and disconnecting bots |
+| `lib/telegram/` | Telegram API client and webhook checks     |
+| `lib/db/`       | Database schema                            |
+
+### Running in production
+
+[`.env.example`](.env.example) explains every setting. Set `APP_URL` to a public `https` address,
+because Telegram won't send messages anywhere else, and set up Google or email sign-in.
+
+</details>
