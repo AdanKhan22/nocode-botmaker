@@ -1,8 +1,12 @@
 <div align="center">
 
-<img src="docs/banner.svg" alt="BotForge: build Telegram bots without writing code. Illustration of a bot flow, from a /start command to a message with buttons that lead to replies.">
+# BotForge
 
-<br>
+**Answer it once. Your bot does the rest.**
+
+A no-code builder for Telegram bots that answer the questions your group keeps asking.
+
+[**Live demo**](https://nocode-botmaker.vercel.app) · [Quick start](#quick-start) · [Roadmap](#roadmap) · [Report a bug](https://github.com/AdanKhan22/nocode-botmaker/issues/new)
 
 [![CI](https://github.com/AdanKhan22/nocode-botmaker/actions/workflows/ci.yml/badge.svg)](https://github.com/AdanKhan22/nocode-botmaker/actions/workflows/ci.yml)
 ![Status: in development](https://img.shields.io/badge/status-in_development-f59e0b)
@@ -10,15 +14,11 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 ![Postgres](https://img.shields.io/badge/Postgres-4169e1?logo=postgresql&logoColor=white)
 
-**Connect your Telegram bot, draw how it should reply, and BotForge runs it for you.**
-
-[Quick start](#quick-start) · [Roadmap](#roadmap) · [Report a bug](https://github.com/AdanKhan22/nocode-botmaker/issues/new)
-
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/dashboard-dark.jpg">
-  <img src="docs/dashboard-light.jpg" alt="The BotForge dashboard with four Telegram bots, three connected and one paused">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/home-dark.jpg">
+  <img src="docs/home-light.jpg" alt="The BotForge homepage, with a demo bot: tap a question on the left, edit its answer on the right">
 </picture>
 
 ## Roadmap
@@ -32,6 +32,11 @@ engine lands.
 - [ ] **Visual editor:** drag, drop and connect messages, buttons and conditions
 - [ ] **Logs and settings:** see every conversation and edit the bot's profile
 - [ ] **Public launch**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/dashboard-dark.jpg">
+  <img src="docs/dashboard-light.jpg" alt="The BotForge dashboard with four Telegram bots, three connected and one paused">
+</picture>
 
 ## Quick start
 

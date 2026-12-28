@@ -30,7 +30,14 @@ export default function SignInPage({ searchParams }: PageProps<"/signin">) {
 }
 
 async function SignInOptions({ searchParams }: Pick<PageProps<"/signin">, "searchParams">) {
-  const [{ error }, user] = await Promise.all([searchParams, getCurrentUser()]);
+  const { error } = await searchParams;
+  // A deployment can go live before its secrets are added. Explain that instead of crashing.
+  const { DATABASE_URL, BETTER_AUTH_SECRET } = process.env;
+  if (!DATABASE_URL || !BETTER_AUTH_SECRET) {
+    return <SignInForm googleEnabled={false} emailEnabled={false} />;
+  }
+
+  const user = await getCurrentUser();
   if (user) redirect("/dashboard");
 
   return (

@@ -71,10 +71,11 @@ export function SignInForm({ googleEnabled, emailEnabled, linkError }: Props) {
 
   if (!googleEnabled && !emailEnabled) {
     return (
-      <Alert variant="destructive">
-        <AlertTitle>Sign-in isn&apos;t set up</AlertTitle>
+      <Alert>
+        <AlertTitle>Sign-in isn&apos;t open yet</AlertTitle>
         <AlertDescription>
-          Add Google or Resend credentials to the environment. See .env.example.
+          BotForge is still being built. You can try the demo bot on the homepage. Running your own
+          copy? See .env.example to turn sign-in on.
         </AlertDescription>
       </Alert>
     );
