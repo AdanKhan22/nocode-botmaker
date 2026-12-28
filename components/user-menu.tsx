@@ -1,9 +1,8 @@
 "use client";
 
-import { ChevronsUpDownIcon, LogOutIcon, MoonIcon, SunIcon } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useState } from "react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,7 +10,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
 import { authClient } from "@/lib/auth/client";
 import type { CurrentUser } from "@/lib/auth/session";
 
@@ -31,41 +29,29 @@ export function UserMenu({ user }: { user: CurrentUser }) {
   }
 
   return (
-    <SidebarMenu>
+    <div className="flex items-center gap-3">
       {signOutFailed && (
-        <p role="alert" className="px-2 text-xs text-destructive">
+        <p role="alert" className="text-sm text-destructive">
           Couldn&apos;t sign out. Try again.
         </p>
       )}
-      <SidebarMenuItem>
-        <DropdownMenu>
-          <DropdownMenuTrigger render={<SidebarMenuButton size="lg" />}>
-            <Avatar>
-              {user.image && <AvatarImage src={user.image} alt="" referrerPolicy="no-referrer" />}
-              <AvatarFallback>{label.charAt(0).toUpperCase()}</AvatarFallback>
-            </Avatar>
-            <span className="grid flex-1 text-left leading-tight">
-              <span className="truncate font-medium">{label}</span>
-              {user.name && (
-                <span className="truncate text-xs text-muted-foreground">{user.email}</span>
-              )}
-            </span>
-            <ChevronsUpDownIcon className="ml-auto" />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent side="top">
-            <DropdownMenuItem onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
-              <SunIcon className="hidden dark:block" />
-              <MoonIcon className="dark:hidden" />
-              Switch theme
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={signOut}>
-              <LogOutIcon />
-              Sign out
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </SidebarMenuItem>
-    </SidebarMenu>
+      <DropdownMenu>
+        <DropdownMenuTrigger render={<Button variant="ghost" className="-mr-3.5" />}>
+          Account
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-60">
+          <div className="px-2 py-1.5 text-sm">
+            <p className="truncate font-medium">{label}</p>
+            {user.name && <p className="truncate text-muted-foreground">{user.email}</p>}
+          </div>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
+            <span className="hidden dark:inline">Use light theme</span>
+            <span className="dark:hidden">Use dark theme</span>
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={signOut}>Sign out</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
   );
 }

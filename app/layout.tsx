@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Onest } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
-const fontSans = Geist({
+const fontSans = Onest({
   variable: "--font-sans",
   subsets: ["latin"],
 });
@@ -18,7 +18,8 @@ export const metadata: Metadata = {
     default: "BotForge",
     template: "%s · BotForge",
   },
-  description: "Design Telegram bots on a visual canvas and run them without writing code.",
+  description:
+    "A no-code builder for Telegram bots that answer the questions your group keeps asking.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

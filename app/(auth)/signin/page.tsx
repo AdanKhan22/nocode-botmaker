@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { Logo } from "@/components/logo";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isEmailSignInEnabled } from "@/lib/auth/email";
 import { getGoogleConfig } from "@/lib/auth/server";
@@ -12,17 +12,19 @@ export const metadata: Metadata = { title: "Sign in" };
 
 export default function SignInPage({ searchParams }: PageProps<"/signin">) {
   return (
-    <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-8 px-6 py-16">
-      <div className="flex flex-col gap-2">
-        <Link href="/" className="text-sm font-medium text-muted-foreground hover:text-foreground">
-          BotForge
-        </Link>
-        <h1 className="text-2xl font-semibold tracking-tight">Sign in</h1>
-        <p className="text-sm text-muted-foreground">New here? Signing in creates your account.</p>
+    <main className="flex flex-1 flex-col px-5 sm:px-8">
+      <div className="flex h-16 items-center">
+        <Logo href="/" />
       </div>
-      <Suspense fallback={<Skeleton className="h-36 w-full" />}>
-        <SignInOptions searchParams={searchParams} />
-      </Suspense>
+      <div className="mx-auto w-full max-w-sm pt-[12vh] pb-16">
+        <h1 className="text-4xl font-semibold tracking-[-0.03em]">Sign in</h1>
+        <p className="mt-2 text-muted-foreground">New here? This creates your account.</p>
+        <div className="mt-8">
+          <Suspense fallback={<Skeleton className="h-36 w-full" />}>
+            <SignInOptions searchParams={searchParams} />
+          </Suspense>
+        </div>
+      </div>
     </main>
   );
 }

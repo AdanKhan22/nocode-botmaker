@@ -1,6 +1,5 @@
 "use client";
 
-import { UnplugIcon } from "lucide-react";
 import { useState, useTransition } from "react";
 import {
   AlertDialog,
@@ -42,9 +41,15 @@ export function DisconnectBotButton({ botId, username }: { botId: string; userna
   return (
     <AlertDialog open={open} onOpenChange={changeOpen}>
       <AlertDialogTrigger
-        render={<Button variant="ghost" size="icon" aria-label={`Disconnect @${username}`} />}
+        render={
+          <Button
+            variant="ghost"
+            className="-mr-3.5 text-muted-foreground"
+            aria-label={`Disconnect @${username}`}
+          />
+        }
       >
-        <UnplugIcon />
+        Disconnect
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
