@@ -1,5 +1,5 @@
 {
-  "id": "f7311397-64ce-415a-86d3-47fe28345273",
+  "id": "a899b314-27a5-4dd9-9f7b-8a96c15f2174",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -182,6 +182,12 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true
+        },
+        "photo": {
+          "name": "photo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         },
         "token_encrypted": {
           "name": "token_encrypted",

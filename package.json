@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:local": "pglite-server --db=.data --port=5433 --max-connections=10 --include-database-url --run \"npm run db:migrate && npm run dev\"",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
@@ -13,11 +14,11 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
-    "db:local": "pglite-server --db=.data --port=5433 --max-connections=10"
+    "db:migrate": "drizzle-kit migrate"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@vercel/functions": "^4.0.8",
     "better-auth": "^1.7.32",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",

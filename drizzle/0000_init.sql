@@ -22,6 +22,7 @@ CREATE TABLE "bots" (
 	"telegram_bot_id" bigint NOT NULL,
 	"username" text NOT NULL,
 	"name" text NOT NULL,
+	"photo" text,
 	"token_encrypted" text NOT NULL,
 	"webhook_secret" text NOT NULL,
 	"status" "bot_status" DEFAULT 'active' NOT NULL,

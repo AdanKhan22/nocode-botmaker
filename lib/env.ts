@@ -7,8 +7,15 @@ const optional = z.preprocess(
   z.string().trim().min(1).optional(),
 );
 
+/** Vercel provides these without the protocol. A preview uses its branch's stable address. */
+function defaultAppUrl() {
+  const { VERCEL_ENV, VERCEL_PROJECT_PRODUCTION_URL, VERCEL_BRANCH_URL } = process.env;
+  const host = VERCEL_ENV === "production" ? VERCEL_PROJECT_PRODUCTION_URL : VERCEL_BRANCH_URL;
+  return host ? `https://${host}` : "http://localhost:3000";
+}
+
 const schema = z.object({
-  APP_URL: z.preprocess((value) => value || undefined, z.url().default("http://localhost:3000")),
+  APP_URL: z.preprocess((value) => value || undefined, z.url().default(defaultAppUrl)),
   DATABASE_URL: z.string("is required").min(1, "is required"),
   BETTER_AUTH_SECRET: z.string("is required").min(32, "must be at least 32 characters"),
   GOOGLE_CLIENT_ID: optional,

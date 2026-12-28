@@ -45,21 +45,16 @@ cp .env.example .env.local
 ```
 
 Fill in `BETTER_AUTH_SECRET` and `TOKEN_ENCRYPTION_KEY` in `.env.local`. Run
-`openssl rand -base64 32` once for each. Then start the database:
+`openssl rand -base64 32` once for each. Then start everything:
 
 ```bash
-npm run db:local
+npm run dev:local
 ```
 
-And, in a second terminal, the app:
-
-```bash
-npm run db:migrate
-npm run dev
-```
+This starts the database, creates its tables and runs the app.
 
 Open [localhost:3000](http://localhost:3000) and enter any email address. Your sign-in link appears
-in the second terminal.
+in the terminal. To start again with an empty database, delete the `.data` folder.
 
 ## Security
 
@@ -100,7 +95,9 @@ A bot token gives full control of a bot, so BotForge treats it like a password:
 
 ### Running in production
 
-[`.env.example`](.env.example) explains every setting. Set `APP_URL` to a public `https` address,
-because Telegram won't send messages anywhere else, and set up Google or email sign-in.
+On Vercel with a Postgres database such as Neon, each deployment updates the database tables before
+it goes live. You need `DATABASE_URL`, `BETTER_AUTH_SECRET`, `TOKEN_ENCRYPTION_KEY`, and either Google
+or email sign-in. [`.env.example`](.env.example) explains every setting. Give preview deployments
+their own database, because they update its tables too.
 
 </details>

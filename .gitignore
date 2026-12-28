@@ -43,5 +43,5 @@ next-env.d.ts
 # allow the documented template
 !.env.example
 
-# local dev database (npm run db:local)
+# local dev database (npm run dev:local)
 /.data
